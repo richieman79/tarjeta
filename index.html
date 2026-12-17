@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Kevin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 32px 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.15);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+      letter-spacing: 0.6px;
+    }
+    h1 { font-size: 22px; margin-bottom: 12px; font-weight: 600; color: #ffffff; }
+    p { font-size: 15.5px; line-height: 1.65; color: #cbd5e1; margin-bottom: 22px; white-space: pre-line; }
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #fde047; }
+    button {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      background: #eab308;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #facc15; }
+    .error { color: #f87171; font-size: 13.5px; margin-top: 12px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="badge">PARA KEVIN • 2026</div>
+  <h1 id="title">Mensaje privado</h1>
+  <p id="desc">Antes de abrir la caja, ingresa el PIN (solicítalo a quien te envió este presente).</p>
+
+  <div id="auth-section">
+    <input type="text" id="pinInput" placeholder="Ingresa el PIN" autocomplete="off">
+    <button onclick="verificar()">Leer mensaje</button>
+    <div class="error" id="errorMsg">PIN incorrecto. Inténtalo nuevamente.</div>
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // EDITA SOLO ESTAS DOS LÍNEAS:
+  // ==========================================
+  const PIN_SECRETO = "2266";
+  const MENSAJE = "Hola Kevin,\n\nAquí escribes tu mensaje de presentación antes de abrir la caja.\n\nFeliz Navidad 2026 ✨";
+  // ==========================================
+
+  function verificar() {
+    const ingresado = document.getElementById("pinInput").value.trim();
+    if (ingresado.toUpperCase() === PIN_SECRETO.toUpperCase()) {
+      document.getElementById("auth-section").style.display = "none";
+      document.getElementById("title").innerText = "Feliz Navidad 2026";
+      document.getElementById("desc").innerText = MENSAJE;
+    } else {
+      document.getElementById("errorMsg").style.display = "block";
+    }
+  }
+</script>
+
+</body>
+</html>
