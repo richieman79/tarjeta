@@ -85,14 +85,14 @@
   // EDITA SOLO ESTAS DOS LÍNEAS:
   // ==========================================
   const PIN_SECRETO = "2266";
-  const MENSAJE = "Kevin,\n\nHola bb, un pequeño detalle que prepare con pasión.\n\nEs tuyo y solo tuyo, fue pensado para Tí.\n\nSeguro estoy que te encantará.\n\n\n\nPD: ERES INCREIBLE!! ✨";
+  const MENSAJE = "Hola bb, un pequeño detalle que prepare con pasión.\n\nEs tuyo y solo tuyo, fue pensado para Tí.\n\nSeguro estoy que te encantará.\n\n\n\nPD: ERES INCREIBLE!! ✨";
   // ==========================================
 
   function verificar() {
     const ingresado = document.getElementById("pinInput").value.trim();
     if (ingresado.toUpperCase() === PIN_SECRETO.toUpperCase()) {
       document.getElementById("auth-section").style.display = "none";
-      document.getElementById("title").innerText = "12/2026";
+      document.getElementById("title").innerText = "Kevin";
       document.getElementById("desc").innerText = MENSAJE;
     } else {
       document.getElementById("errorMsg").style.display = "block";
